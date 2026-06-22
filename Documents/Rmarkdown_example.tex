@@ -1,0 +1,265 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\beginsupplement}{%
+        \setcounter{table}{0}
+        \renewcommand{\thetable}{\arabic{table}}%
+        \setcounter{figure}{0}
+        \renewcommand{\thefigure}{\arabic{figure}}%
+     }
+
+\usepackage{lineno}
+\linenumbers
+
+\usepackage[compress, super]{natbib}
+\usepackage{multirow}
+\usepackage{setspace} \doublespacing
+
+\usepackage{siunitx}
+
+%\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref}
+\usepackage[misc]{ifsym}
+
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={High Dimensional Mediation Methods Paper},
+  pdfauthor={Anna and Matt},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{High Dimensional Mediation Methods Paper}
+\author{Anna and Matt}
+\date{June 22, 2026}
+
+\begin{document}
+\maketitle
+
+\subsection{Introduction}\label{introduction}
+
+This is an example Rmarkdown document. The yaml header of this document
+has some information about title, authors, and date, which are optional,
+as well as information about the document output.
+
+Documents can be written as html, pdf, word document, etc. The header
+also points to a little file (header\_simple.tex) with information to be
+included in the final tex file. This is written exactly as a LaTeX
+preamble and is where we import any packages needed for the LaTeX
+document.
+
+Text that will appear in the final document is just written as you would
+in any document. There is no text wrapping, so use carriage returns to
+prevent lines from getting too long.
+
+\subsection{Code}\label{code}
+
+Code is set off from the text and can be inline:
+\texttt{\textquotesingle{}r\ library(here)\textquotesingle{}}
+
+Or in a chunk. In each case, the little ``r'' specifies the language.
+The next element in the chunk header is a label for the chunk. Having
+these labels is very important for debugging the markdown.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{100}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Usually, though, we don't want the code to show up in the final
+document. To suppress it being written in the document, use ``echo =
+FALSE'' in the chunk header. Setting warning and message to FALSE also
+suppresses other kinds of R output you probably don't want in the final
+document.
+
+\subsection{LaTeX Stuff}\label{latex-stuff}
+
+Headers can be made of different sizes. The more ``\#'' symbols, the
+smaller the text.
+
+Pretty much everything else in R markdown is the same as in LaTeX.
+
+\subsubsection{Symbols}\label{symbols}
+
+LaTeX commands and symbols can often be used directly. This can be used
+to make \textit{Italicized text}, and math symbols like \(\alpha\), and
+\(\beta\) are set off with ``\$'' as they would be in LaTeX.
+
+\subsubsection{Equations}\label{equations}
+
+Math is written in an R markdown as it would be in LaTeX. An equation
+can be written inline: \(y=mx+b\)
+
+Or in a chunk:
+
+\begin{equation}
+\label{eqn:example}
+y = \beta_1 \mathrm{age} + \beta_2 \mathrm{sex} + \beta_3 \mathrm{haplotype} + 
+  \beta_{12} + \beta_{13} + \beta_{23} + \epsilon
+\end{equation}
+
+\subsubsection{Tables}\label{tables}
+
+Tables are also the same as in LaTeX
+
+\begin{table}[ht!]
+  \begin{center}
+  \caption{Number of mice in each group.}
+  \label{tab:mouse_counts}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{haplotype} & \multicolumn{2}{c|}{Female} & \multicolumn{2}{c|}{Male}\\
+        & 4 mo. & 12 mo. & 4 mo. & 12 mo.\\
+        \hline
+      WT/WT & 5 & 10 & 8 & 9\\
+        \hline
+      WT/FC & 5 & 4 & 5 & 6\\
+        \hline
+      FC/FC & 3 & 4 & 5 & 6\\
+        \hline
+      WT/VS & 2 & 5 & 2 & 3\\
+        \hline
+      VS/VS & 2 & 5 & 4 & 6\\
+      \hline
+    \end{tabular}
+\end{center}
+\end{table}
+
+\subsubsection{Figures}\label{figures}
+
+Figures are also included as they are in LaTeX.
+
+\begin{figure}[ht!]
+\includegraphics[width=0.3\textwidth]{Figures/example.pdf} 
+\caption{Example Figure
+}
+\label{fig:example}
+\end{figure}
+
+\subsubsection{References}\label{references}
+
+You can refer to figures (Figure \ref{fig:example}), and equations
+(Equation \ref{eqn:example}), and tables (Table \ref{tab:mouse_counts}),
+as you do in LaTeX.
+
+\subsubsection{Citations}\label{citations}
+
+Citations should be kept in a .bib file. I like to use the PubMed ID as
+the key, so I can cite things more easily
+\cite{pmid27714549, pmid36314202}.
+
+BibDesk, which is part of MacTex has a very nice PubMed search function
+and can import citations with custom keys.
+
+The bibliography style and file are indicated at the end of the
+document.
+
+\clearpage
+
+\bibliographystyle{unsrtnat}
+\bibliography{Klotho.bib}
+
+\end{document}

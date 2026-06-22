@@ -1,0 +1,143 @@
+---
+title: "High Dimensional Mediation Methods Paper"
+author: Anna and Matt
+date: '`r format(Sys.Date(), "%B %d, %Y")`'
+output: 
+  pdf_document:
+    latex_engine: xelatex
+    keep_tex: true
+    includes:
+      in_header: header_simple.tex
+---
+
+
+## Introduction
+
+This is an example Rmarkdown document. 
+The yaml header of this document has some information
+about title, authors, and date, which are optional,
+as well as information about the document output.
+
+Documents can be written as html, pdf, word document, 
+etc. The header also points to a little file (header_simple.tex) 
+with information to be included in the final tex file. 
+This is written exactly as a LaTeX preamble and is where 
+we import any packages needed for the LaTeX document.
+
+Text that will appear in the final document is just written 
+as you would in any document. There is no text wrapping, so 
+use carriage returns to prevent lines from getting too long.
+
+## Code
+
+Code is set off from the text and can be inline: `'r library(here)'`
+`r library(here)`
+
+Or in a chunk. In each case, the little "r" specifies the language.
+The next element in the chunk header is a label for the chunk. Having
+these labels is very important for debugging the markdown.
+
+```{r example_code}
+x <- rnorm(100)
+```
+
+Usually, though, we don't want the code to show up in the
+final document. To suppress it being written in the document,
+use "echo = FALSE" in the chunk header. Setting warning
+and message to FALSE also suppresses other kinds of R  output
+you probably don't want in the final document.
+
+```{r example_invisible, echo = FALSE}
+y <- rpois(100, 1)
+```
+
+## LaTeX Stuff
+
+Headers can be made of different sizes. The more
+"#" symbols, the smaller the text.
+
+Pretty much everything else in R markdown is the same
+as in LaTeX.
+
+### Symbols
+
+LaTeX commands and symbols can often be used directly.
+This can be used to make \textit{Italicized text}, and
+math symbols like $\alpha$, and $\beta$ are set off with 
+"$" as they would be in LaTeX.
+
+### Equations
+
+Math is written in an R markdown as it would be in LaTeX.
+An equation can be written inline: $y=mx+b$
+
+Or in a chunk:
+
+
+\begin{equation}
+\label{eqn:example}
+y = \beta_1 \mathrm{age} + \beta_2 \mathrm{sex} + \beta_3 \mathrm{haplotype} + 
+  \beta_{12} + \beta_{13} + \beta_{23} + \epsilon
+\end{equation}
+
+
+### Tables
+Tables are also the same as in LaTeX
+
+\begin{table}[ht!]
+  \begin{center}
+  \caption{Number of mice in each group.}
+  \label{tab:mouse_counts}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \multirow{2}{*}{haplotype} & \multicolumn{2}{c|}{Female} & \multicolumn{2}{c|}{Male}\\
+        & 4 mo. & 12 mo. & 4 mo. & 12 mo.\\
+        \hline
+      WT/WT & 5 & 10 & 8 & 9\\
+        \hline
+      WT/FC & 5 & 4 & 5 & 6\\
+        \hline
+      FC/FC & 3 & 4 & 5 & 6\\
+        \hline
+      WT/VS & 2 & 5 & 2 & 3\\
+        \hline
+      VS/VS & 2 & 5 & 4 & 6\\
+      \hline
+    \end{tabular}
+\end{center}
+\end{table}
+
+
+### Figures
+
+Figures are also included as they are in LaTeX.
+
+\begin{figure}[ht!]
+\includegraphics[width=0.3\textwidth]{Figures/example.pdf} 
+\caption{Example Figure
+}
+\label{fig:example}
+\end{figure}
+
+### References
+
+You can refer to figures (Figure \ref{fig:example}),
+and equations (Equation \ref{eqn:example}), and tables
+(Table \ref{tab:mouse_counts}), as you do in LaTeX.
+
+### Citations
+
+Citations should be kept in a .bib file.
+I like to use the PubMed ID as the key, so I can cite
+things more easily \cite{pmid27714549, pmid36314202}.
+
+BibDesk, which is part of MacTex has a very nice PubMed
+search function and can import citations with custom keys.
+
+The bibliography style and file are indicated at the end
+of the document.
+
+\clearpage
+
+\bibliographystyle{unsrtnat}
+\bibliography{Klotho.bib}

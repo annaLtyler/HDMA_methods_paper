@@ -1,0 +1,30 @@
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Yokoyama et~al.(2017)Yokoyama, Marx, Brown, Bonham, Wang, Coppola,
+  Seeley, Rosen, Miller, Kramer, and Dubal]{pmid27714549}
+Jennifer~S Yokoyama, Gabe Marx, Jesse~A Brown, Luke~W Bonham, Dan Wang,
+  Giovanni Coppola, William~W Seeley, Howard~J Rosen, Bruce~L Miller, Joel~H
+  Kramer, and Dena~B Dubal.
+\newblock Systemic klotho is associated with {KLOTHO} variation and predicts
+  intrinsic cortical connectivity in healthy human aging.
+\newblock \emph{Brain Imaging Behav}, 11\penalty0 (2):\penalty0 391--400, Apr
+  2017.
+\newblock \doi{10.1007/s11682-016-9598-2}.
+
+\bibitem[Gait{\'a}n et~al.(2022)Gait{\'a}n, Asthana, Carlsson, Engelman,
+  Johnson, Sager, Wang, Dubal, and Okonkwo]{pmid36314202}
+Julian~M Gait{\'a}n, Sanjay Asthana, Cynthia~M Carlsson, Corinne~D Engelman,
+  Sterling~C Johnson, Mark~A Sager, Dan Wang, Dena~B Dubal, and Ozioma~C
+  Okonkwo.
+\newblock Circulating {Klotho} is higher in cerebrospinal fluid than serum and
+  elevated among {KLOTHO} heterozygotes in a cohort with risk for {Alzheimer's}
+  disease.
+\newblock \emph{J Alzheimers Dis}, 90\penalty0 (4):\penalty0 1557--1569, 2022.
+\newblock \doi{10.3233/JAD-220571}.
+
+\end{thebibliography}
