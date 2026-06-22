@@ -28,6 +28,14 @@ Text that will appear in the final document is just written
 as you would in any document. There is no text wrapping, so 
 use carriage returns to prevent lines from getting too long.
 
+## Directory Structure
+
+Traditionally, I like to have four directories for a project:
+Code, Data, Documents, and Results.
+
+I put a .here file in the top directory, so we can refer
+to everything with `here()`.
+
 ## Code
 
 Code is set off from the text and can be inline: `'r library(here)'`
@@ -51,13 +59,26 @@ you probably don't want in the final document.
 y <- rpois(100, 1)
 ```
 
-## LaTeX Stuff
+Rmarkdown enables us to put output from analyses directly
+into the paper so we don't have to copy numbers by hand.
+
+```{r result_example, echo = FALSE}
+test <- read.delim(here("Results", "example_result.txt"), row.names = 1)
+```
+
+The important result from our analysis is `r test["result1",]`.
+
+This number gets put right into the text.
+
+## Markdown Stuff
 
 Headers can be made of different sizes. The more
 "#" symbols, the smaller the text.
 
 Pretty much everything else in R markdown is the same
 as in LaTeX.
+
+## LaTeX Suff
 
 ### Symbols
 
@@ -113,7 +134,7 @@ Tables are also the same as in LaTeX
 Figures are also included as they are in LaTeX.
 
 \begin{figure}[ht!]
-\includegraphics[width=0.3\textwidth]{Figures/example.pdf} 
+\includegraphics[width=0.3 \textwidth]{Figures/example.pdf} 
 \caption{Example Figure
 }
 \label{fig:example}

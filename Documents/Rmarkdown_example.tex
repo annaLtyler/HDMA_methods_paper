@@ -154,6 +154,14 @@ Text that will appear in the final document is just written as you would
 in any document. There is no text wrapping, so use carriage returns to
 prevent lines from getting too long.
 
+\subsection{Directory Structure}\label{directory-structure}
+
+Traditionally, I like to have four directories for a project: Code,
+Data, Documents, and Results.
+
+I put a .here file in the top directory, so we can refer to everything
+with \texttt{here()}.
+
 \subsection{Code}\label{code}
 
 Code is set off from the text and can be inline:
@@ -175,12 +183,21 @@ FALSE'' in the chunk header. Setting warning and message to FALSE also
 suppresses other kinds of R output you probably don't want in the final
 document.
 
-\subsection{LaTeX Stuff}\label{latex-stuff}
+Rmarkdown enables us to put output from analyses directly into the paper
+so we don't have to copy numbers by hand.
+
+The important result from our analysis is 2.
+
+This number gets put right into the text.
+
+\subsection{Markdown Stuff}\label{markdown-stuff}
 
 Headers can be made of different sizes. The more ``\#'' symbols, the
 smaller the text.
 
 Pretty much everything else in R markdown is the same as in LaTeX.
+
+\subsection{LaTeX Suff}\label{latex-suff}
 
 \subsubsection{Symbols}\label{symbols}
 
@@ -233,7 +250,7 @@ Tables are also the same as in LaTeX
 Figures are also included as they are in LaTeX.
 
 \begin{figure}[ht!]
-\includegraphics[width=0.3\textwidth]{Figures/example.pdf} 
+\includegraphics[width=0.3 \textwidth]{Figures/example.pdf} 
 \caption{Example Figure
 }
 \label{fig:example}
